@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <base href="/" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is a tuesdata app main and home page" />
+    <!-- apple mobile meta tags -->
+    <link rel="apple-touch-icon" href="/assets/icons/icon_192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="tuesdata" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <link rel="icon" href="/assets/icons/icon_24.png" type="image/png" />
+    <link rel="manifest" href="manifest.json" />
+    <title>Contact (demo other page)</title>
+
+    <!-- this is required for shoelace opperation (prebuilt html library) -->
+    <script type="module">
+        import { setBasePath } from '@shoelace-style/shoelace/dist/utilities/base-path.js';
+        setBasePath('https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.16.0/cdn/');
+    </script>
+
+</head>
+
+<body>
+    <sl-button>Click me</sl-button>
+
+    <script>
+        // This script checks if serviceworkers are permited and if do specifies the filepath to the service worker.
+        if ('serviceWorker' in navigator) {
+            window.onload = () => {
+                navigator.serviceWorker.register(
+                    '/sw.js'
+                );
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+# All crawlers
+User-agent: *
+#Disallow nothing (search and index the whole site)
+Disallow:
+#Slow down between requests (8ms before next request)
+Crawl-delay: 8
+
